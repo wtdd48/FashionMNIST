@@ -2,11 +2,11 @@
 不同深度 ResNet 模型对比实验脚本
 
 比较不同深度的 ResNet 模型（ResNet18、34、50、101、152）在相同训练设置下的性能表现。
-所有模型使用相同的优化器（Adam）和学习率（0.001），以便公平对比网络深度对性能的影响。
+所有模型使用相同的优化器（Adagrad）和学习率（0.01），以便公平对比网络深度对性能的影响。
 
 实验配置：
 - 模型：ResNet18、ResNet34、ResNet50、ResNet101、ResNet152
-- 优化器：Adam（学习率 0.001）
+- 优化器：Adagrad（学习率 0.01）
 - 训练轮数：100 epochs
 - 批次大小：128（训练），100（测试）
 
@@ -42,11 +42,11 @@ models = [resnet18, resnet34, resnet50, resnet101, resnet152]
 
 # 定义优化器
 optimizers = {
-    'Adam_resnet18': optim.Adam(resnet18.parameters(), lr=0.001),
-    'Adam_resnet34': optim.Adam(resnet34.parameters(), lr=0.001),
-    'Adam_resnet50': optim.Adam(resnet50.parameters(), lr=0.001),
-    'Adam_resnet101': optim.Adam(resnet101.parameters(), lr=0.001),
-    'Adam_resnet152': optim.Adam(resnet152.parameters(), lr=0.001),
+    'Adagrad_resnet18': optim.Adagrad(resnet18.parameters(), lr=0.01),
+    'Adagrad_resnet34': optim.Adagrad(resnet34.parameters(), lr=0.01),
+    'Adagrad_resnet50': optim.Adagrad(resnet50.parameters(), lr=0.01),
+    'Adagrad_resnet101': optim.Adagrad(resnet101.parameters(), lr=0.01),
+    'Adagrad_resnet152': optim.Adagrad(resnet152.parameters(), lr=0.01),
 
 }
 
@@ -67,7 +67,7 @@ def train_model(optimizer, model, train_loader, test_loader, criterion, idx, epo
     每个 epoch 结束后评估模型性能，并将指标记录到 TensorBoard。
     
     Args:
-        optimizer: 优化器实例（Adam）
+        optimizer: 优化器实例（Adagrad）
         model: 待训练的模型（不同深度的 ResNet）
         train_loader: 训练数据加载器
         test_loader: 测试数据加载器
@@ -137,7 +137,7 @@ def train_model(optimizer, model, train_loader, test_loader, criterion, idx, epo
 for idx, (opt_name, optimizer) in enumerate(optimizers.items()):
     print(f"Training {opt_name}...")
     model = models[idx]  # 获取对应深度的模型
-    # 训练模型（使用相同的 Adam 优化器）
+    # 训练模型（使用相同的 Adagrad 优化器）
     trained_model = train_model(optimizer, model, train_loader, test_loader, criterion, idx=idx+1, epochs=100)
 
 

@@ -10,7 +10,7 @@ Flooding 损失公式：L_flood = |L - b| + b
 
 实验配置：
 - 模型：ResNet18
-- 优化器：Adam（学习率 0.001）
+- 优化器：Adagrad（学习率 0.01）
 - Flooding 参数 b：0.01、0.03、0.06、0.1
 - 训练轮数：100 epochs
 - 批次大小：128（训练），100（测试）
@@ -46,10 +46,10 @@ models = [b_01, b_03, b_06, b_10]
 b_list = [0.01, 0.03, 0.06, 0.1]
 # 定义优化器
 optimizers = {
-    'b_01': optim.Adam(b_01.parameters(), lr=0.001),
-    'b_03': optim.Adam(b_03.parameters(), lr=0.001),
-    'b_06': optim.Adam(b_06.parameters(), lr=0.001),
-    'b_10': optim.Adam(b_10.parameters(), lr=0.001)
+    'b_01': optim.Adagrad(b_01.parameters(), lr=0.01),
+    'b_03': optim.Adagrad(b_03.parameters(), lr=0.01),
+    'b_06': optim.Adagrad(b_06.parameters(), lr=0.01),
+    'b_10': optim.Adagrad(b_10.parameters(), lr=0.01)
 }
 
 # TensorBoard的记录器
@@ -69,7 +69,7 @@ def train_model(optimizer, model, train_loader, test_loader, criterion, idx, epo
     Flooding 通过在损失函数中添加阈值 b，当损失低于 b 时反转梯度方向。
     
     Args:
-        optimizer: 优化器实例（Adam）
+        optimizer: 优化器实例（Adagrad）
         model: 待训练的模型
         train_loader: 训练数据加载器
         test_loader: 测试数据加载器
